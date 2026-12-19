@@ -3,4 +3,14 @@
     <string name="nav_beranda">Beranda</string>
     <string name="nav_pindai">Pindai</string>
     <string name="nav_riwayat">Riwayat</string>
+    <string name="input_title">Input Manual</string>
+    <string name="input_subtitle">Tambah pengeluaran</string>
+    <string name="label_jumlah">JUMLAH PENGELUARAN</string>
+    <string name="hint_nominal">Ketuk untuk memasukkan nominal</string>
+    <string name="label_kategori">Kategori</string>
+    <string name="label_catatan">Catatan</string>
+    <string name="label_opsional">(Opsional)</string>
+    <string name="hint_catatan">Catatan opsional</string>
+    <string name="tombol_simpan">Simpan</string>
+    <string name="info_simpan">Pengeluaran akan ditambahkan ke riwayat Anda</string>
 </resources>

@@ -2,4 +2,14 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="snap_navy">#0A2F59</color>
+    <color name="snap_title">#071B35</color>
+    <color name="snap_text">#102C49</color>
+    <color name="snap_bg">#F7F9FC</color>
+    <color name="snap_border">#DDE6EE</color>
+    <color name="snap_hint">#A1ACB8</color>
+    <color name="snap_subtitle">#8D9AA9</color>
+    <color name="snap_muted_on_navy">#A9BACB</color>
+    <color name="snap_pill">#26FFFFFF</color>
+    <color name="snap_button_disabled">#AEBDCA</color>
 </resources>
