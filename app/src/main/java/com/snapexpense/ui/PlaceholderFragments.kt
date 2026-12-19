@@ -19,10 +19,6 @@ class BerandaFragment : Fragment() {
     override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?) = layarSementara("Beranda")
 }
 
-class PindaiFragment : Fragment() {
-    override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?) = layarSementara("Pindai")
-}
-
 class RiwayatFragment : Fragment() {
     override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?) = layarSementara("Riwayat")
 }
