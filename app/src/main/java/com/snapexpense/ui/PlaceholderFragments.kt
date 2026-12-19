@@ -18,7 +18,3 @@ private fun Fragment.layarSementara(nama: String): View =
 class BerandaFragment : Fragment() {
     override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?) = layarSementara("Beranda")
 }
-
-class RiwayatFragment : Fragment() {
-    override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?) = layarSementara("Riwayat")
-}

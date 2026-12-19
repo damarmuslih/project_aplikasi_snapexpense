@@ -34,6 +34,12 @@ interface TransaksiDao {
     fun totalByJenis(jenis: String): Flow<Long>
 
     @Query(
+        "SELECT COALESCE(SUM(nominal), 0) FROM transaksi " +
+                "WHERE jenis = 'PENGELUARAN' AND tanggal BETWEEN :awal AND :akhir"
+    )
+    fun totalPengeluaran(awal: Long, akhir: Long): Flow<Long>
+
+    @Query(
         "SELECT kategori, SUM(nominal) AS total FROM transaksi " +
                 "WHERE jenis = 'PENGELUARAN' AND tanggal BETWEEN :awal AND :akhir " +
                 "GROUP BY kategori"
