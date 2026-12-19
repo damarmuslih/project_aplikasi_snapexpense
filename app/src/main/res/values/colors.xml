@@ -12,4 +12,14 @@
     <color name="snap_muted_on_navy">#A9BACB</color>
     <color name="snap_pill">#26FFFFFF</color>
     <color name="snap_button_disabled">#AEBDCA</color>
+    <color name="snap_divider">#EDF1F5</color>
+    <color name="snap_pill_text">#A7D1FF</color>
+    <color name="snap_orange">#C77818</color>
+    <color name="snap_orange_bg">#FFF1DF</color>
+    <color name="snap_blue">#2870BE</color>
+    <color name="snap_blue_bg">#E7F2FF</color>
+    <color name="snap_purple">#7652B4</color>
+    <color name="snap_purple_bg">#F1EAFE</color>
+    <color name="snap_green">#278268</color>
+    <color name="snap_green_bg">#E6F8F1</color>
 </resources>
