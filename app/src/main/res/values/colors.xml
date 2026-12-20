@@ -23,4 +23,14 @@
     <color name="snap_green">#278268</color>
     <color name="snap_green_bg">#E6F8F1</color>
     <color name="snap_nav_inactive">#91A0B1</color>
+    <color name="snap_card_top">#0D3865</color>
+    <color name="snap_chart_1">#0A2F59</color>
+    <color name="snap_chart_2">#3B7BBF</color>
+    <color name="snap_chart_3">#9DB6D3</color>
+    <color name="snap_chart_4">#E4EBF3</color>
+    <color name="snap_donut_track">#EEF2F6</color>
+    <color name="snap_link">#2767B5</color>
+    <color name="snap_chip_bg">#EEF2F7</color>
+    <color name="snap_chip_text">#2E4A66</color>
+    <color name="snap_orange_dot">#F2894B</color>
 </resources>
