@@ -48,6 +48,8 @@ class MainActivity : AppCompatActivity() {
         outState.putString(KUNCI_TAB, tabAktif?.name)
     }
 
+    fun bukaRiwayat() = pilih(Tab.RIWAYAT)
+
     private fun pilih(tab: Tab) {
         if (tab == tabAktif) return
         val fragment: Fragment = when (tab) {
