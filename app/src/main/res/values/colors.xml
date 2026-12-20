@@ -22,4 +22,5 @@
     <color name="snap_purple_bg">#F1EAFE</color>
     <color name="snap_green">#278268</color>
     <color name="snap_green_bg">#E6F8F1</color>
+    <color name="snap_nav_inactive">#91A0B1</color>
 </resources>
