@@ -33,4 +33,6 @@
     <color name="snap_chip_bg">#EEF2F7</color>
     <color name="snap_chip_text">#2E4A66</color>
     <color name="snap_orange_dot">#F2894B</color>
+    <color name="snap_hero_start">#134A82</color>
+    <color name="snap_hero_end">#082647</color>
 </resources>

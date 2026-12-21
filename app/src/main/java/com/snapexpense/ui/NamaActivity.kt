@@ -1,12 +1,15 @@
 package com.snapexpense.ui
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.EditText
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -19,14 +22,26 @@ class NamaActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // Latar atas berwarna gelap, jadi ikon status bar dibuat terang
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
         setContentView(R.layout.activity_nama)
 
-        // Sisakan ruang untuk bilah sistem dan keyboard agar isian tidak tertutup
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.nama_root)) { v, insets ->
+        val hero = findViewById<View>(R.id.hero)
+        val sheet = findViewById<View>(R.id.sheet)
+        val dasarBawah = sheet.paddingBottom
+
+        // Bagian atas turun setinggi status bar. Kartu putih menyisakan ruang
+        // untuk tombol navigasi sistem dan keyboard agar isian tidak tertutup.
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.nama_root)) { _, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
-            v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, keyboard.bottom))
+            hero.setPadding(0, bars.top, 0, 0)
+            sheet.setPadding(
+                sheet.paddingLeft,
+                sheet.paddingTop,
+                sheet.paddingRight,
+                dasarBawah + maxOf(bars.bottom, keyboard.bottom)
+            )
             insets
         }
 
