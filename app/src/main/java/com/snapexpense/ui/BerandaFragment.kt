@@ -13,10 +13,16 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import android.text.InputFilter
+import android.text.InputType
+import android.widget.EditText
+import android.widget.FrameLayout
 import com.snapexpense.MainActivity
 import com.snapexpense.R
 import com.snapexpense.data.AppDatabase
 import com.snapexpense.data.Transaksi
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.snapexpense.data.Pengaturan
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
@@ -67,7 +73,9 @@ class BerandaFragment : Fragment(R.layout.fragment_beranda) {
             view.findViewById(R.id.tv_pct_lainnya)
         )
 
-        view.findViewById<TextView>(R.id.tv_nama).text = getString(R.string.nama_pengguna)
+        val tvNama = view.findViewById<TextView>(R.id.tv_nama)
+        tvNama.text = Pengaturan.ambilNama(requireContext())
+        tvNama.setOnClickListener { tampilkanDialogNama(tvNama) }
 
         view.findViewById<View>(R.id.btn_bahasa).setOnClickListener {
             Toast.makeText(requireContext(), "Bahasa Indonesia sedang digunakan", Toast.LENGTH_SHORT).show()
@@ -85,6 +93,44 @@ class BerandaFragment : Fragment(R.layout.fragment_beranda) {
                 dao.getSemua().collect { tampilkan(it) }
             }
         }
+    }
+
+    // Ketuk nama di Beranda untuk mengubahnya
+    private fun tampilkanDialogNama(tvNama: TextView) {
+        val konteks = requireContext()
+        val kerapatan = resources.displayMetrics.density
+
+        val input = EditText(konteks).apply {
+            setText(Pengaturan.ambilNama(konteks))
+            setSelection(text.length)
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS
+            filters = arrayOf(InputFilter.LengthFilter(30))
+            setSingleLine()
+        }
+        val wadah = FrameLayout(konteks).apply {
+            val sisi = (24 * kerapatan).toInt()
+            setPadding(sisi, (8 * kerapatan).toInt(), sisi, 0)
+            addView(
+                input,
+                FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.WRAP_CONTENT
+                )
+            )
+        }
+
+        MaterialAlertDialogBuilder(konteks)
+            .setTitle("Ubah nama")
+            .setView(wadah)
+            .setNegativeButton("Batal", null)
+            .setPositiveButton("Simpan") { _, _ ->
+                val nama = input.text.toString().trim()
+                if (nama.isNotEmpty()) {
+                    Pengaturan.simpanNama(konteks, nama)
+                    tvNama.text = nama
+                }
+            }
+            .show()
     }
 
     // ---------- Menghitung dan menampilkan ----------

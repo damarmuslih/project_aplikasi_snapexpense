@@ -34,7 +34,7 @@
                     android:layout_height="wrap_content"
                     android:text="Selamat pagi,"
                     android:textColor="@color/snap_subtitle"
-                    android:textSize="13sp" />
+                    android:textSize="11sp" />
 
                 <TextView
                     android:id="@+id/tv_nama"
@@ -45,7 +45,7 @@
                     android:maxLines="1"
                     android:text="Raka Pratama"
                     android:textColor="@color/snap_title"
-                    android:textSize="22sp"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -61,7 +61,7 @@
                 android:paddingHorizontal="14dp"
                 android:text="ID | EN"
                 android:textColor="@color/snap_navy"
-                android:textSize="12sp"
+                android:textSize="10sp"
                 android:textStyle="bold" />
 
             <FrameLayout
@@ -114,7 +114,7 @@
                     android:layout_gravity="center_vertical"
                     android:text="Sisa Saldo"
                     android:textColor="@color/snap_muted_on_navy"
-                    android:textSize="13sp" />
+                    android:textSize="12sp" />
 
                 <ImageView
                     android:layout_width="24dp"
@@ -133,7 +133,7 @@
                 android:layout_marginTop="8dp"
                 android:text="Rp 12.480.500"
                 android:textColor="@android:color/white"
-                android:textSize="32sp"
+                android:textSize="28sp"
                 android:textStyle="bold" />
 
             <View
@@ -160,7 +160,7 @@
                         android:letterSpacing="0.1"
                         android:text="PEMASUKAN"
                         android:textColor="@color/snap_muted_on_navy"
-                        android:textSize="10sp" />
+                        android:textSize="9sp" />
 
                     <TextView
                         android:id="@+id/tv_pemasukan"
@@ -169,7 +169,7 @@
                         android:layout_marginTop="6dp"
                         android:text="Rp 8.500.000"
                         android:textColor="@android:color/white"
-                        android:textSize="15sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -191,7 +191,7 @@
                         android:letterSpacing="0.1"
                         android:text="PENGELUARAN"
                         android:textColor="@color/snap_muted_on_navy"
-                        android:textSize="10sp" />
+                        android:textSize="9sp" />
 
                     <TextView
                         android:id="@+id/tv_pengeluaran"
@@ -200,7 +200,7 @@
                         android:layout_marginTop="6dp"
                         android:text="Rp 3.274.250"
                         android:textColor="@android:color/white"
-                        android:textSize="15sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
@@ -230,7 +230,7 @@
                         android:layout_height="wrap_content"
                         android:text="Ringkasan Pengeluaran"
                         android:textColor="@color/snap_title"
-                        android:textSize="16sp"
+                        android:textSize="14sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -240,7 +240,7 @@
                         android:layout_marginTop="2dp"
                         android:text="Mei 2025"
                         android:textColor="@color/snap_subtitle"
-                        android:textSize="12sp" />
+                        android:textSize="10sp" />
                 </LinearLayout>
 
                 <TextView
@@ -252,7 +252,7 @@
                     android:paddingVertical="6dp"
                     android:text="Bulan ini"
                     android:textColor="@color/snap_chip_text"
-                    android:textSize="11sp"
+                    android:textSize="9sp"
                     android:textStyle="bold" />
             </FrameLayout>
 
@@ -284,7 +284,7 @@
                             android:layout_height="wrap_content"
                             android:text="Total"
                             android:textColor="@color/snap_subtitle"
-                            android:textSize="10sp" />
+                            android:textSize="8sp" />
 
                         <TextView
                             android:id="@+id/tv_total_donut"
@@ -293,7 +293,7 @@
                             android:layout_marginTop="2dp"
                             android:text="Rp 3,27 jt"
                             android:textColor="@color/snap_title"
-                            android:textSize="13sp"
+                            android:textSize="12sp"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </FrameLayout>
@@ -324,7 +324,7 @@
                             android:layout_weight="1"
                             android:text="Makanan"
                             android:textColor="@color/snap_chip_text"
-                            android:textSize="13sp" />
+                            android:textSize="10.5sp" />
 
                         <TextView
                             android:id="@+id/tv_pct_makanan"
@@ -332,7 +332,7 @@
                             android:layout_height="wrap_content"
                             android:text="42%"
                             android:textColor="@color/snap_title"
-                            android:textSize="13sp"
+                            android:textSize="10.5sp"
                             android:textStyle="bold" />
                     </LinearLayout>
 
@@ -356,7 +356,7 @@
                             android:layout_weight="1"
                             android:text="Transportasi"
                             android:textColor="@color/snap_chip_text"
-                            android:textSize="13sp" />
+                            android:textSize="10.5sp" />
 
                         <TextView
                             android:id="@+id/tv_pct_transportasi"
@@ -364,7 +364,7 @@
                             android:layout_height="wrap_content"
                             android:text="28%"
                             android:textColor="@color/snap_title"
-                            android:textSize="13sp"
+                            android:textSize="10.5sp"
                             android:textStyle="bold" />
                     </LinearLayout>
 
@@ -388,7 +388,7 @@
                             android:layout_weight="1"
                             android:text="Belanja"
                             android:textColor="@color/snap_chip_text"
-                            android:textSize="13sp" />
+                            android:textSize="10.5sp" />
 
                         <TextView
                             android:id="@+id/tv_pct_belanja"
@@ -396,7 +396,7 @@
                             android:layout_height="wrap_content"
                             android:text="18%"
                             android:textColor="@color/snap_title"
-                            android:textSize="13sp"
+                            android:textSize="10.5sp"
                             android:textStyle="bold" />
                     </LinearLayout>
 
@@ -420,7 +420,7 @@
                             android:layout_weight="1"
                             android:text="Lainnya"
                             android:textColor="@color/snap_chip_text"
-                            android:textSize="13sp" />
+                            android:textSize="10.5sp" />
 
                         <TextView
                             android:id="@+id/tv_pct_lainnya"
@@ -428,7 +428,7 @@
                             android:layout_height="wrap_content"
                             android:text="12%"
                             android:textColor="@color/snap_title"
-                            android:textSize="13sp"
+                            android:textSize="10.5sp"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>
@@ -451,7 +451,7 @@
                     android:layout_height="wrap_content"
                     android:text="Riwayat Terakhir"
                     android:textColor="@color/snap_title"
-                    android:textSize="18sp"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -460,7 +460,7 @@
                     android:layout_marginTop="2dp"
                     android:text="Aktivitas terbaru Anda"
                     android:textColor="@color/snap_subtitle"
-                    android:textSize="12sp" />
+                    android:textSize="10sp" />
             </LinearLayout>
 
             <TextView
@@ -472,7 +472,7 @@
                 android:padding="4dp"
                 android:text="Lihat semua"
                 android:textColor="@color/snap_link"
-                android:textSize="12sp"
+                android:textSize="10sp"
                 android:textStyle="bold" />
         </FrameLayout>
 

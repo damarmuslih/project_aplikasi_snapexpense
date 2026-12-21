@@ -1,6 +1,7 @@
 package com.snapexpense
 
-import android.graphics.Typeface
+import androidx.core.content.res.ResourcesCompat
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
@@ -14,6 +15,8 @@ import androidx.fragment.app.Fragment
 import com.snapexpense.ui.BerandaFragment
 import com.snapexpense.ui.PindaiFragment
 import com.snapexpense.ui.RiwayatFragment
+import com.snapexpense.data.Pengaturan
+import com.snapexpense.ui.NamaActivity
 
 class MainActivity : AppCompatActivity() {
 
@@ -23,6 +26,12 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Pengguna baru: minta nama dulu sebelum masuk ke aplikasi
+        if (!Pengaturan.sudahAdaNama(this)) {
+            startActivity(Intent(this, NamaActivity::class.java))
+            finish()
+            return
+        }
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
@@ -77,8 +86,10 @@ class MainActivity : AppCompatActivity() {
         findViewById<ImageView>(ikonId).setColorFilter(warna)
         findViewById<TextView>(labelId).apply {
             setTextColor(warna)
-            typeface = if (aktif) Typeface.DEFAULT_BOLD
-            else Typeface.create("sans-serif-medium", Typeface.NORMAL)
+            typeface = ResourcesCompat.getFont(
+                this@MainActivity,
+                if (aktif) R.font.manrope_bold else R.font.manrope_semibold
+            )
         }
         findViewById<View>(titikId).visibility = if (aktif) View.VISIBLE else View.INVISIBLE
     }
