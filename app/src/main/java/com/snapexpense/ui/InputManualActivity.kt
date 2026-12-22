@@ -7,10 +7,10 @@ import android.text.TextWatcher
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.Button
-import android.widget.ScrollView
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.PopupMenu
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -27,11 +27,19 @@ import java.util.Locale
 
 class InputManualActivity : AppCompatActivity() {
 
+    companion object {
+        const val EXTRA_JENIS = "jenis"
+        const val JENIS_PENGELUARAN = "PENGELUARAN"
+        const val JENIS_PEMASUKAN = "PEMASUKAN"
+    }
+
     private lateinit var etNominal: EditText
     private lateinit var etCatatan: EditText
     private lateinit var tvKategori: TextView
     private lateinit var tvCounter: TextView
     private lateinit var btnSimpan: Button
+
+    private var jenis = JENIS_PENGELUARAN
 
     private val daftarKategori = listOf("Makanan", "Transportasi", "Belanja", "Lainnya")
     private val formatAngka = NumberFormat.getInstance(Locale.forLanguageTag("id-ID"))
@@ -44,7 +52,6 @@ class InputManualActivity : AppCompatActivity() {
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.input_root)) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
-            // Jika keyboard muncul, ruang bawah layar disisakan setinggi keyboard
             v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, keyboard.bottom))
             insets
         }
@@ -55,10 +62,13 @@ class InputManualActivity : AppCompatActivity() {
         tvCounter = findViewById(R.id.tv_counter)
         btnSimpan = findViewById(R.id.btn_simpan)
 
+        jenis = intent.getStringExtra(EXTRA_JENIS) ?: JENIS_PENGELUARAN
+        terapkanMode()
+
         findViewById<ImageButton>(R.id.btn_back).setOnClickListener { finish() }
         findViewById<View>(R.id.card_nominal).setOnClickListener { fokusKeNominal() }
 
-        // Saat kolom catatan disentuh, gulir ke bawah supaya isiannya tidak tertutup keyboard
+        // Saat kolom catatan disentuh, gulir ke bawah agar isiannya tidak tertutup keyboard
         val scroll = findViewById<ScrollView>(R.id.scroll_input)
         etCatatan.setOnFocusChangeListener { _, punyaFokus ->
             if (punyaFokus) {
@@ -67,12 +77,25 @@ class InputManualActivity : AppCompatActivity() {
                 }, 300)
             }
         }
+
         pasangFormatNominal()
         pasangPenghitungCatatan()
         pasangDropdownKategori()
         btnSimpan.setOnClickListener { simpan() }
 
         perbaruiTombol()
+    }
+
+    // Mode saldo: tanpa kategori, teks disesuaikan
+    private fun terapkanMode() {
+        if (jenis != JENIS_PEMASUKAN) return
+        findViewById<TextView>(R.id.tv_title).text = "Tambah Saldo"
+        findViewById<TextView>(R.id.tv_subtitle).text = "Saldo awal bulan"
+        findViewById<TextView>(R.id.tv_label_jumlah).text = "JUMLAH SALDO"
+        findViewById<TextView>(R.id.tv_info).text = "Saldo akan ditambahkan ke bulan ini"
+        findViewById<View>(R.id.tv_label_kategori).visibility = View.GONE
+        findViewById<View>(R.id.field_kategori).visibility = View.GONE
+        etCatatan.hint = "Catatan opsional (contoh: uang saku)"
     }
 
     private fun fokusKeNominal() {
@@ -139,10 +162,11 @@ class InputManualActivity : AppCompatActivity() {
         val nominal = ambilNominal()
         if (nominal <= 0) return
 
+        val adalahSaldo = jenis == JENIS_PEMASUKAN
         val transaksi = Transaksi(
-            jenis = "PENGELUARAN",
+            jenis = jenis,
             nominal = nominal,
-            kategori = tvKategori.text.toString(),
+            kategori = if (adalahSaldo) "Saldo" else tvKategori.text.toString(),
             catatan = etCatatan.text.toString().trim().ifEmpty { null },
             tanggal = System.currentTimeMillis()
         )
@@ -150,7 +174,11 @@ class InputManualActivity : AppCompatActivity() {
         btnSimpan.isEnabled = false // cegah tersimpan dua kali
         lifecycleScope.launch {
             AppDatabase.getInstance(applicationContext).transaksiDao().insert(transaksi)
-            Toast.makeText(this@InputManualActivity, "Pengeluaran tersimpan", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this@InputManualActivity,
+                if (adalahSaldo) "Saldo tersimpan" else "Pengeluaran tersimpan",
+                Toast.LENGTH_SHORT
+            ).show()
             finish()
         }
     }

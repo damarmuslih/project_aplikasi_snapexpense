@@ -196,7 +196,7 @@ class RiwayatFragment : Fragment(R.layout.fragment_riwayat) {
         data.forEachIndexed { index, t ->
             val baris = inflater.inflate(R.layout.item_transaksi, wadah, false)
 
-            val (ikon, warna, warnaLatar) = gayaKategori(t.kategori)
+            val (ikon, warna, warnaLatar) = gayaTransaksi(t)
             val ivIcon = baris.findViewById<ImageView>(R.id.iv_icon)
             ivIcon.setImageResource(ikon)
             ivIcon.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(requireContext(), warna))
@@ -222,6 +222,14 @@ class RiwayatFragment : Fragment(R.layout.fragment_riwayat) {
             wadah.addView(baris)
         }
     }
+
+    // Saldo yang dimasukkan tampil dengan ikon dompet hijau
+    private fun gayaTransaksi(t: Transaksi): Triple<Int, Int, Int> =
+        if (t.jenis == "PEMASUKAN") {
+            Triple(R.drawable.ic_wallet, R.color.snap_green, R.color.snap_green_bg)
+        } else {
+            gayaKategori(t.kategori)
+        }
 
     // Ikon, warna ikon, dan warna latar untuk tiap kategori
     private fun gayaKategori(kategori: String): Triple<Int, Int, Int> = when (kategori) {

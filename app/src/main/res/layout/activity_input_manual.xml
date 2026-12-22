@@ -45,6 +45,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/tv_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/input_title"
@@ -53,6 +54,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tv_subtitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
@@ -74,6 +76,7 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/tv_label_jumlah"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:letterSpacing="0.15"
@@ -131,6 +134,7 @@
 
             <!-- Kategori -->
             <TextView
+                android:id="@+id/tv_label_kategori"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
@@ -267,6 +271,7 @@
                 app:backgroundTint="@null" />
 
             <TextView
+                android:id="@+id/tv_info"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
