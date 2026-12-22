@@ -9,6 +9,7 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ScrollView
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -26,27 +27,50 @@ class NamaActivity : AppCompatActivity() {
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
         setContentView(R.layout.activity_nama)
 
+        val root = findViewById<ScrollView>(R.id.nama_root)
         val hero = findViewById<View>(R.id.hero)
         val sheet = findViewById<View>(R.id.sheet)
+        val etNama = findViewById<EditText>(R.id.et_nama)
+        val btnMulai = findViewById<Button>(R.id.btn_mulai)
         val dasarBawah = sheet.paddingBottom
 
-        // Bagian atas turun setinggi status bar. Kartu putih menyisakan ruang
-        // untuk tombol navigasi sistem dan keyboard agar isian tidak tertutup.
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.nama_root)) { _, insets ->
+        // Gulir ke dasar layar agar isian nama dan tombol Mulai terlihat di atas keyboard
+        fun gulirKeBawah(tunda: Long) {
+            root.postDelayed({
+                root.smoothScrollTo(0, root.getChildAt(0).height)
+            }, tunda)
+        }
+
+        var keyboardSebelumnya = false
+
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
+            val keyboardTampil = keyboard.bottom > 0
+
+            // Bagian biru turun setinggi status bar
             hero.setPadding(0, bars.top, 0, 0)
+
+            // Keyboard tampil: layar disusutkan setinggi keyboard.
+            // Keyboard tersembunyi: kartu putih memanjang sampai di belakang tombol navigasi.
+            v.setPadding(0, 0, 0, if (keyboardTampil) keyboard.bottom else 0)
+            val tambahanBawah = if (keyboardTampil) 0 else bars.bottom
             sheet.setPadding(
                 sheet.paddingLeft,
                 sheet.paddingTop,
                 sheet.paddingRight,
-                dasarBawah + maxOf(bars.bottom, keyboard.bottom)
+                dasarBawah + tambahanBawah
             )
+
+            if (keyboardTampil && !keyboardSebelumnya) gulirKeBawah(150)
+            keyboardSebelumnya = keyboardTampil
             insets
         }
 
-        val etNama = findViewById<EditText>(R.id.et_nama)
-        val btnMulai = findViewById<Button>(R.id.btn_mulai)
+        // Pengaman: saat kolom nama disentuh, gulir lagi setelah keyboard selesai muncul
+        etNama.setOnFocusChangeListener { _, punyaFokus ->
+            if (punyaFokus) gulirKeBawah(400)
+        }
 
         fun simpanDanLanjut() {
             val nama = etNama.text.toString().trim()

@@ -13,11 +13,12 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- Bagian atas: logo dan nama aplikasi -->
+        <!-- Bagian atas: mengisi sisa tinggi layar, logo di tengah -->
         <FrameLayout
             android:id="@+id/hero"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_weight="1">
 
             <View
                 android:layout_width="260dp"
@@ -28,31 +29,31 @@
                 android:background="@drawable/bg_circle_soft" />
 
             <View
-                android:layout_width="150dp"
-                android:layout_height="150dp"
+                android:layout_width="170dp"
+                android:layout_height="170dp"
                 android:layout_gravity="bottom|start"
-                android:layout_marginStart="-60dp"
-                android:layout_marginBottom="-30dp"
+                android:layout_marginStart="-70dp"
+                android:layout_marginBottom="-40dp"
                 android:background="@drawable/bg_circle_soft" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_gravity="center"
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
                 android:paddingHorizontal="24dp"
-                android:paddingTop="36dp"
-                android:paddingBottom="56dp">
+                android:paddingVertical="32dp">
 
                 <FrameLayout
-                    android:layout_width="76dp"
-                    android:layout_height="76dp"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
                     android:background="@drawable/bg_logo_putih"
                     android:elevation="8dp">
 
                     <ImageView
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
                         android:layout_gravity="center"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_camera"
@@ -62,35 +63,35 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="22dp"
                     android:paddingBottom="2dp"
                     android:text="SnapExpense"
                     android:textColor="@android:color/white"
-                    android:textSize="24sp"
+                    android:textSize="26sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="Catat pengeluaran semudah memotret struk"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="Catat pengeluaran semudah\nmemotret struk"
                     android:textAlignment="center"
                     android:textColor="#B3FFFFFF"
                     android:textSize="12sp" />
             </LinearLayout>
         </FrameLayout>
 
-        <!-- Bagian bawah: kartu putih berisi isian nama -->
+        <!-- Bagian bawah: kartu putih setinggi isinya, menempel di dasar layar -->
         <LinearLayout
             android:id="@+id/sheet"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_height="wrap_content"
             android:background="@drawable/bg_sheet_atas"
             android:orientation="vertical"
             android:paddingHorizontal="24dp"
             android:paddingTop="32dp"
-            android:paddingBottom="24dp">
+            android:paddingBottom="28dp">
 
             <TextView
                 android:layout_width="match_parent"
@@ -185,7 +186,7 @@
                 android:id="@+id/btn_mulai"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="24dp"
                 android:background="@drawable/bg_button_simpan"
                 android:enabled="false"
                 android:fontFamily="@font/manrope"
@@ -196,15 +197,6 @@
                 android:textSize="13sp"
                 android:textStyle="bold"
                 app:backgroundTint="@null" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Nama hanya tersimpan di HP ini."
-                android:textAlignment="center"
-                android:textColor="@color/snap_subtitle"
-                android:textSize="10sp" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
