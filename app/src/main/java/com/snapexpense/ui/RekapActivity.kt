@@ -47,6 +47,7 @@ class RekapActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!pastikanSudahMasuk()) return
         enableEdgeToEdge()
         setContentView(R.layout.activity_rekap)
 

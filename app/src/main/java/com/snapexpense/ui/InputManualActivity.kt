@@ -46,6 +46,7 @@ class InputManualActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!pastikanSudahMasuk()) return
         enableEdgeToEdge()
         setContentView(R.layout.activity_input_manual)
 

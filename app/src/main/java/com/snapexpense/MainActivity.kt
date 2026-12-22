@@ -17,6 +17,7 @@ import com.snapexpense.ui.PindaiFragment
 import com.snapexpense.ui.RiwayatFragment
 import com.snapexpense.data.Pengaturan
 import com.snapexpense.ui.NamaActivity
+import com.snapexpense.ui.pastikanSudahMasuk
 
 class MainActivity : AppCompatActivity() {
 
@@ -26,6 +27,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!pastikanSudahMasuk()) return
         // Pengguna baru: minta nama dulu sebelum masuk ke aplikasi
         if (!Pengaturan.sudahAdaNama(this)) {
             startActivity(Intent(this, NamaActivity::class.java))
