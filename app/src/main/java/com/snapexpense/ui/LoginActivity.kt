@@ -16,6 +16,8 @@ import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import android.graphics.Color
+import androidx.activity.SystemBarStyle
 import com.snapexpense.MainActivity
 import com.snapexpense.R
 import com.snapexpense.data.Pengaturan
@@ -50,7 +52,10 @@ class LoginActivity : AppCompatActivity() {
             return
         }
 
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
         setContentView(R.layout.activity_login)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.login_root)) { v, insets ->
@@ -184,7 +189,7 @@ class LoginActivity : AppCompatActivity() {
     private fun tampilkanPesan(teks: String, galat: Boolean) {
         tvStatus.text = teks
         tvStatus.setTextColor(
-            ContextCompat.getColor(this, if (galat) R.color.snap_error else R.color.snap_text_muted)
+            ContextCompat.getColor(this, if (galat) R.color.snap_pesan_galat else R.color.snap_pesan_biasa)
         )
         tvStatus.visibility = View.VISIBLE
     }

@@ -4,174 +4,232 @@
     android:id="@+id/login_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/snap_bg"
+    android:background="@drawable/bg_login_gradient"
+    android:clipToPadding="false"
     android:fillViewport="true"
     android:overScrollMode="never">
 
-    <LinearLayout
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:paddingHorizontal="24dp"
-        android:paddingBottom="24dp"
-        android:paddingTop="20dp">
+        android:layout_height="match_parent">
 
-        <!-- Logo dan nama aplikasi -->
+        <!-- Hiasan latar -->
+        <View
+            android:layout_width="300dp"
+            android:layout_height="300dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="-120dp"
+            android:layout_marginEnd="-110dp"
+            android:background="@drawable/bg_circle_soft" />
+
+        <View
+            android:layout_width="240dp"
+            android:layout_height="240dp"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="-100dp"
+            android:layout_marginBottom="-90dp"
+            android:background="@drawable/bg_circle_soft" />
+
+        <View
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginTop="120dp"
+            android:layout_marginEnd="-34dp"
+            android:background="@drawable/bg_circle_soft" />
+
+        <View
+            android:layout_width="220dp"
+            android:layout_height="220dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="-90dp"
+            android:layout_marginTop="150dp"
+            android:background="@drawable/bg_circle_outline" />
+
+        <!-- Isi layar -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingBottom="24dp"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="20dp">
 
-            <FrameLayout
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:background="@drawable/bg_logo_kecil"
-                android:elevation="4dp">
-
-                <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:layout_gravity="center"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_camera"
-                    app:tint="@android:color/white" />
-            </FrameLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- Logo dan nama aplikasi -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:text="Snap"
-                android:textColor="@color/snap_title"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <TextView
-                android:layout_width="wrap_content"
+                <FrameLayout
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_logo_kecil"
+                    android:backgroundTint="@android:color/white"
+                    android:elevation="4dp">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_camera"
+                        app:tint="@color/snap_navy" />
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:text="Snap"
+                    android:textColor="@android:color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Expense"
+                    android:textColor="@color/snap_blue_light"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- Isi utama -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Expense"
-                android:textColor="@color/snap_link"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-        </LinearLayout>
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
 
-        <Space
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="2dp"
+                    android:text="Masuk dengan aman"
+                    android:textAlignment="center"
+                    android:textColor="@android:color/white"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
 
-        <!-- Isi utama -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:orientation="vertical">
+                <!-- Sidik jari dengan cincin bercahaya -->
+                <FrameLayout
+                    android:layout_width="280dp"
+                    android:layout_height="280dp"
+                    android:layout_marginTop="20dp">
 
+                    <View
+                        android:layout_width="280dp"
+                        android:layout_height="280dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_circle_outline" />
+
+                    <View
+                        android:layout_width="224dp"
+                        android:layout_height="224dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_circle_soft" />
+
+                    <FrameLayout
+                        android:id="@+id/btn_sidik"
+                        android:layout_width="170dp"
+                        android:layout_height="170dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_dot"
+                        android:backgroundTint="@android:color/white"
+                        android:clickable="true"
+                        android:contentDescription="Pindai sidik jari"
+                        android:elevation="10dp"
+                        android:focusable="true">
+
+                        <View
+                            android:id="@+id/ring_putus"
+                            android:layout_width="150dp"
+                            android:layout_height="150dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_fp_dashed" />
+
+                        <View
+                            android:layout_width="116dp"
+                            android:layout_height="116dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_dot"
+                            android:backgroundTint="@color/snap_fp_inner" />
+
+                        <ImageView
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_fingerprint" />
+                    </FrameLayout>
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:paddingBottom="2dp"
+                    android:text="Pindai Sidik Jari untuk Masuk"
+                    android:textAlignment="center"
+                    android:textColor="#E6F0FB"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- Pesan singkat (hanya muncul jika ada masalah) -->
             <TextView
-                android:layout_width="wrap_content"
+                android:id="@+id/tv_status"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingBottom="2dp"
-                android:text="Masuk dengan aman"
-                android:textAlignment="center"
-                android:textColor="@color/snap_title"
-                android:textSize="29sp"
-                android:textStyle="bold" />
+                android:layout_marginBottom="10dp"
+                android:gravity="center"
+                android:paddingHorizontal="8dp"
+                android:textColor="@color/snap_pesan_biasa"
+                android:textSize="12sp"
+                android:visibility="gone" />
 
-            <!-- Lingkaran sidik jari (ketuk untuk memindai) -->
-            <FrameLayout
-                android:id="@+id/btn_sidik"
-                android:layout_width="170dp"
-                android:layout_height="170dp"
-                android:layout_marginTop="48dp"
-                android:background="@drawable/bg_dot"
-                android:backgroundTint="@android:color/white"
+            <!-- Masuk dengan kunci layar -->
+            <TextView
+                android:id="@+id/tv_pin"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_tombol_kaca"
                 android:clickable="true"
-                android:contentDescription="Pindai sidik jari"
-                android:elevation="10dp"
-                android:focusable="true">
-
-                <View
-                    android:id="@+id/ring_putus"
-                    android:layout_width="150dp"
-                    android:layout_height="150dp"
-                    android:layout_gravity="center"
-                    android:background="@drawable/bg_fp_dashed" />
-
-                <View
-                    android:layout_width="116dp"
-                    android:layout_height="116dp"
-                    android:layout_gravity="center"
-                    android:background="@drawable/bg_dot"
-                    android:backgroundTint="@color/snap_fp_inner" />
-
-                <ImageView
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:layout_gravity="center"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_fingerprint" />
-            </FrameLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="36dp"
-                android:paddingBottom="2dp"
-                android:text="Pindai Sidik Jari untuk Masuk"
-                android:textAlignment="center"
-                android:textColor="@color/snap_title"
-                android:textSize="18sp"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:text="Gunakan PIN atau pola perangkat"
+                android:textColor="@android:color/white"
+                android:textSize="13sp"
                 android:textStyle="bold" />
+
+            <!-- Hanya muncul jika HP tidak punya kunci layar -->
+            <TextView
+                android:id="@+id/btn_lanjut"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_tombol_kaca"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:text="Lanjut tanpa pengamanan"
+                android:textColor="@android:color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
         </LinearLayout>
-
-        <Space
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-        <!-- Pesan singkat (hanya muncul jika ada masalah) -->
-        <TextView
-            android:id="@+id/tv_status"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="6dp"
-            android:gravity="center"
-            android:paddingHorizontal="8dp"
-            android:textColor="@color/snap_text_muted"
-            android:textSize="12sp"
-            android:visibility="gone" />
-
-        <!-- Masuk dengan kunci layar -->
-        <TextView
-            android:id="@+id/tv_pin"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="?attr/selectableItemBackground"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:paddingVertical="12dp"
-            android:text="Gunakan PIN atau pola perangkat"
-            android:textColor="@color/snap_link"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-
-        <!-- Hanya muncul jika HP tidak punya kunci layar -->
-        <TextView
-            android:id="@+id/btn_lanjut"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:background="@drawable/bg_input"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:paddingVertical="14dp"
-            android:text="Lanjut tanpa pengamanan"
-            android:textColor="@color/snap_navy"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:visibility="gone" />
-    </LinearLayout>
+    </FrameLayout>
 </ScrollView>

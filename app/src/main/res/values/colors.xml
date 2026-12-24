@@ -38,4 +38,9 @@
     <color name="snap_fp_inner">#EAF1F9</color>
     <color name="snap_text_muted">#75879B</color>
     <color name="snap_error">#D64545</color>
+    <color name="snap_login_top">#2B77CC</color>
+    <color name="snap_login_end">#071F3F</color>
+    <color name="snap_blue_light">#A9D0FF</color>
+    <color name="snap_pesan_biasa">#D4E5FA</color>
+    <color name="snap_pesan_galat">#FFC2C2</color>
 </resources>
