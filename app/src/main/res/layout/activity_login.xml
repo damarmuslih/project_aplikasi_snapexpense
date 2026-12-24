@@ -13,7 +13,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:paddingHorizontal="24dp"
-        android:paddingBottom="20dp"
+        android:paddingBottom="24dp"
         android:paddingTop="20dp">
 
         <!-- Logo dan nama aplikasi -->
@@ -71,16 +71,6 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:letterSpacing="0.2"
-                android:text="SELAMAT DATANG KEMBALI"
-                android:textColor="@color/snap_text_muted"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
                 android:paddingBottom="2dp"
                 android:text="Masuk dengan aman"
                 android:textAlignment="center"
@@ -88,12 +78,12 @@
                 android:textSize="29sp"
                 android:textStyle="bold" />
 
-            <!-- Lingkaran sidik jari (bisa diketuk) -->
+            <!-- Lingkaran sidik jari (ketuk untuk memindai) -->
             <FrameLayout
                 android:id="@+id/btn_sidik"
                 android:layout_width="170dp"
                 android:layout_height="170dp"
-                android:layout_marginTop="44dp"
+                android:layout_marginTop="48dp"
                 android:background="@drawable/bg_dot"
                 android:backgroundTint="@android:color/white"
                 android:clickable="true"
@@ -126,23 +116,13 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="40dp"
+                android:layout_marginTop="36dp"
                 android:paddingBottom="2dp"
-                android:text="Pindai Sidik Jari untuk\nMasuk"
+                android:text="Pindai Sidik Jari untuk Masuk"
                 android:textAlignment="center"
                 android:textColor="@color/snap_title"
-                android:textSize="20sp"
+                android:textSize="18sp"
                 android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:lineSpacingExtra="2dp"
-                android:text="Sentuh sensor sidik jari pada perangkat Anda\nuntuk melanjutkan."
-                android:textAlignment="center"
-                android:textColor="@color/snap_text_muted"
-                android:textSize="12sp" />
         </LinearLayout>
 
         <Space
@@ -150,20 +130,19 @@
             android:layout_height="0dp"
             android:layout_weight="1" />
 
-        <!-- Pesan status -->
+        <!-- Pesan singkat (hanya muncul jika ada masalah) -->
         <TextView
             android:id="@+id/tv_status"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="6dp"
             android:gravity="center"
-            android:lineSpacingExtra="2dp"
             android:paddingHorizontal="8dp"
             android:textColor="@color/snap_text_muted"
             android:textSize="12sp"
             android:visibility="gone" />
 
-        <!-- Cadangan: PIN atau pola perangkat -->
+        <!-- Masuk dengan kunci layar -->
         <TextView
             android:id="@+id/tv_pin"
             android:layout_width="match_parent"
@@ -194,33 +173,5 @@
             android:textSize="12sp"
             android:textStyle="bold"
             android:visibility="gone" />
-
-        <!-- Keterangan bawah -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:gravity="center"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:background="@drawable/bg_dot"
-                android:backgroundTint="@color/snap_chip_bg"
-                android:gravity="center"
-                android:text="✓"
-                android:textColor="@color/snap_navy"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:text="Data Anda dilindungi dengan sidik jari"
-                android:textColor="@color/snap_text_muted"
-                android:textSize="12sp" />
-        </LinearLayout>
     </LinearLayout>
 </ScrollView>
